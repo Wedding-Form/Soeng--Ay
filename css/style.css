@@ -1,7 +1,15 @@
 @font-face {
   font-family: 'MyCustomFont';
-  src: url('fonts/khmer-font.woff2') format('woff2'), 
+  src: url('fonts/khmer-font.woff2') format('woff2'),
        url('fonts/khmer-font.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'AKbalthom Moul 1';
+  src: url('../fonts/AKbalthom Moul 1.ttf') format('truetype'),
+       url('../fonts/akbalthom-moul.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -9,15 +17,17 @@
 /* Base Body Style */
 body {
   width: 25%;
+  min-width: 360px;
   margin: auto;
   border: #cd8b06 5px double;
+  overflow-x: hidden;
 }
 
-/* Responsive Overrides for Body and Wedding About */
 @media screen and (max-width: 991px) {
   body,
   .weddingAbout {
     width: 100%;
+    min-width: 0;
     border: none;
   }
 }
@@ -33,8 +43,11 @@ body {
   height: 100%;
   object-fit: cover;
   z-index: -1;
-  /* Fixed invalid opacity value; set between 0 and 1 if needed */
-  opacity: 1; 
+  opacity: 1;
+}
+
+#mainContent .video-bg {
+  display: none;
 }
 
 @media screen and (max-width: 1024px) {
@@ -47,7 +60,84 @@ body {
 @media screen and (max-width: 767px) {
   .video-bg {
     width: 100%;
-    object-position: center; 
+    object-position: center;
+  }
+}
+
+/* Scrolling Couple Blur Background (#weddingAbout) */
+#weddingAbout {
+  position: relative;
+  overflow: clip;
+  min-height: 100vh;
+}
+
+#weddingAbout::before,
+#weddingAbout::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25%;
+  min-width: 360px;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+#weddingAbout::before {
+  background-image: url("../images/prewedding/p2.png");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(4px) brightness(0.85) saturate(1);
+  z-index: 0;
+}
+
+#weddingAbout::after {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 14, 10, 0.46) 0%,
+    rgba(16, 14, 10, 0.36) 50%,
+    rgba(16, 14, 10, 0.52) 100%
+  );
+  z-index: 1;
+}
+
+#weddingAbout.couple-bg-active::before,
+#weddingAbout.couple-bg-active::after {
+  opacity: 1;
+}
+
+#weddingAbout > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* រក្សាពណ៌មាសភ្លឺសម្រាប់ចំណងជើង និងឈ្មោះគូស្វាមីភរិយា */
+#weddingAbout h3,
+#weddingAbout h5,
+#weddingAbout h6,
+#weddingAbout .day-header {
+  color: #f0c843 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* ប្ដូរអត្ថបទវែងៗទៅ Champagne / Cream ទន់ភ្នែកជាងមាសសុទ្ធ */
+#weddingAbout .container p[style*="Moulpali"],
+#weddingAbout p.schedule-item {
+  color: #e9b92b !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.96);
+}
+
+@media screen and (max-width: 991px) {
+  #weddingAbout::before,
+  #weddingAbout::after {
+    left: 0;
+    transform: none;
+    width: 100%;
+    min-width: 0;
   }
 }
 
@@ -88,23 +178,21 @@ body {
   display: block;
 }
 
+#coverPage .background-image {
+  object-position: center 15%;
+}
+
 .image-container::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 1;
 }
 
 .text-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 2;
   width: 100%;
   padding: 20px;
@@ -115,6 +203,109 @@ body {
   align-items: center;
   text-align: center;
   color: white;
+}
+
+/* Cover Page Layout & Gold Foil Moul Title */
+#coverPage .text-overlay {
+  justify-content: flex-start !important;
+  padding-top: 12px !important;
+}
+
+#coverPage .cover-moul-title,
+#coverPage h1.style_text {
+  font-family: "Moul", serif !important;
+  font-weight: 400 !important;
+  font-size: 36px !important;
+  line-height: 1.65 !important;
+  padding-top: 0 !important;
+  margin-top: 6px !important;
+  margin-bottom: auto !important;
+  background: linear-gradient(
+    115deg,
+    #b67600 0%,
+    #ffd966 28%,
+    #fff3b8 48%,
+    #e6a72a 68%,
+    #9e6200 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-stroke: 0.6px rgba(68, 38, 0, 0.55);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 0 14px rgba(230, 167, 42, 0.35));
+  transform: translateY(-6px);
+  animation: goldFoilSweep 4.5s ease-in-out infinite;
+}
+
+#coverPage .text-overlay > div.text-center.my-4 {
+  margin-top: auto !important;
+  margin-bottom: 24px !important;
+}
+
+@media (max-width: 600px) {
+  #coverPage .cover-moul-title,
+  #coverPage h1.style_text {
+    font-size: 27px !important;
+  }
+}
+
+@keyframes goldFoilSweep {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+#coverPage p[style*="Moul"] {
+  position: relative;
+  display: inline-block;
+  font-family: "Moul", serif !important;
+  font-weight: 400 !important;
+  padding-bottom: 10px;
+  color: #f3c64f !important;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9) !important;
+}
+
+#coverPage p[style*="Moul"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 224, 125, 0.95),
+    transparent
+  );
+}
+
+/* Centered Couple Names on Hero Banner */
+.hero-couple-names {
+  margin: 0 !important;
+  position: relative;
+  top: 10%;
+  transform: none !important;
+  color: #ffd54f;
+  font-family: "Moul", serif;
+  font-size: 28px;
+  line-height: 1.45;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.92),
+    2px 2px 4px rgba(0, 0, 0, 0.95);
+}
+
+.hero-couple-names .style_text {
+  display: block;
+  margin: 8px 0;
+  font-size: 16px;
+  color: #fff3c4;
 }
 
 /* Merged Style Text Classes */
@@ -225,7 +416,7 @@ body {
   border-style: double;
 }
 
-.display-1, .display-2, .display-3, 
+.display-1, .display-2, .display-3,
 .display-4, .display-5, .display-6 {
   font-family: "Great Vibes", cursive;
   font-weight: 700;
@@ -582,7 +773,7 @@ body {
 
 .footer {
   background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-              url(../img/footer-bg.jpg) center center;
+              url(../images/prewedding/p9.png) center center;
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -634,30 +825,43 @@ body {
   border-radius: 10px;
 }
 
+/* Contact (Telegram & Call) */
 .contact {
-  margin-bottom: 12px;
-  font-size: 16px;
+  margin-bottom: 14px;
+  font-size: 22px;
   font-family: "Calibri", sans-serif;
-  color: #475521;
+  color: #ffe07d !important;
   font-weight: bold;
   display: flex;
   align-items: center;
   gap: 10px;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.95),
+    0 0 3px rgba(0, 0, 0, 1);
 }
 
-.contact p {
+.contact p,
+.contact a {
   margin: 0;
   white-space: nowrap;
+  color: #fff6d6 !important;
+  text-decoration: none;
 }
 
 .contact i {
-  font-size: 18px;
-  color: #475521;
+  font-size: 24px;
 }
 
-.contact a {
-  text-decoration: none;
-  color: inherit;
+.contact .bi-telegram {
+  color: #38bdf8 !important;
+}
+
+.contact .bi-telephone-fill {
+  color: #4ade80 !important;
+}
+
+.contact a:hover {
+  color: #ffd54f !important;
 }
 
 .rowss {
@@ -719,13 +923,13 @@ body {
   animation: goldGlow 2s ease-in-out infinite;
 }
 
-
-/* ចលនាព្រិលបាត់ (Fade Out) នៃផ្ទាំងទី ១ */
+/* Cover & Main Content Transitions */
 #coverPage {
-  transition: opacity 0.8s ease, transform 0.8s ease;
   opacity: 1;
+  transform: scale(1);
   position: relative;
   z-index: 9999;
+  transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
 }
 
 #coverPage.fade-out {
@@ -734,13 +938,21 @@ body {
   pointer-events: none;
 }
 
-/* ចលនាបង្ហាញចេញ (Fade In) នៃផ្ទាំងទី ២ */
+#coverPage.fade-soft {
+  opacity: 0;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
 #mainContent {
-  transition: opacity 0.8s ease;
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+
+#mainContent.fade-in-soft {
   opacity: 1;
 }
 
-/* Style និងចលនា Pulsing សម្រាប់ប៊ូតុង "សូមចុចដើម្បីបើកសំបុត្រ" */
 #openInvitationBtn {
   background: linear-gradient(135deg, #e6a72a 0%, #ffd700 100%);
   color: #1a1a1a !important;
@@ -765,7 +977,6 @@ body {
   transform: translateY(1px) scale(0.98);
 }
 
-/* Animation ញាក់/បញ្ចេញពន្លឺតិចៗលើប៊ូតុងដើម */
 @keyframes pulse-glow {
   0% {
     box-shadow: 0 0 0 0 rgba(230, 167, 42, 0.7);
@@ -778,130 +989,66 @@ body {
   }
 }
 
-/* Card Frame ព័ទ្ធជុំវិញផ្ទាំងទី២ ឱ្យនៅចំកណ្ដាល */
 .wedding-card-wrapper {
-    max-width: 480px;
-    margin: 20px auto;
-    background-color: #ffffff;
-    border: 4px solid #e6a72a;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    overflow: hidden;
+  max-width: 480px;
+  margin: 20px auto;
+  background-color: #ffffff;
+  border: 4px solid #e6a72a;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
 }
 
-/* ចលនា Fade-out សម្រាប់ Cover Page */
-#coverPage {
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    opacity: 1;
-}
-
-#coverPage.fade-out {
-    opacity: 0;
-    transform: scale(0.98);
-    pointer-events: none;
-}
-
-
-
-#coverPage {
-    opacity: 1;
-    transform: scale(1);
-    /* កំណត់ទំហំពេលវេលា 1 វិនាទីឱ្យវាបាត់ទៅវិញបែបស្រទន់ */
-    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
-}
-
-/* Class ពេលចុចប៊ូតុង ឱ្យ Cover Page រលត់បាត់បែបស្រទន់ */
-#coverPage.fade-soft {
-    opacity: 0;
-    transform: scale(1.3); /* រីកធំបន្តិចបែបស្រទន់មុនពេលបាត់ */
-    pointer-events: none;
-}
-
-/* ផ្ទាំង Main Content (ផ្ទាំងទី ២) */
-#mainContent {
-    opacity: 0;
-    /* កំណត់ទំហំពេលវេលា 1.2 វិនាទីឱ្យវាបង្ហាញឡើងបែបស្រទន់ */
-    transition: opacity 1.2s ease-in-out;
-}
-
-/* Class ពេលផ្ទាំងទី ២ លោតចេញមកបែប Smooth */
-#mainContent.fade-in-soft {
-    opacity: 1;
-}
-
-@font-face {
-    font-family: 'AKbalthom Moul 1';
-    src: url('../fonts/AKbalthom Moul 1.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-/* កំណត់ Animation សម្រាប់ស្រមោលរលកៗ */
 @keyframes undulatingGlow {
   0% {
-    /* ស្រមោលដំបូង - ច្បាស់បន្តិច */
-    text-shadow: 
-      0 0 10px rgba(230, 167, 42, 0.8), /* ពន្លឺមាសចាំងជុំវិញ */
-      2px 3px 5px rgba(0, 0, 0, 0.9);   /* ស្រមោលខ្មៅឱ្យលេច */
+    text-shadow:
+      0 0 10px rgba(230, 167, 42, 0.8),
+      2px 3px 5px rgba(0, 0, 0, 0.9);
   }
   50% {
-    /* ស្រមោលពេលរីកធំ - ព្រាល និងភ្លឺខ្លាំងជាងមុន (បង្កើត Effect រលក) */
-    text-shadow: 
-      0 0 20px rgba(255, 215, 0, 0.9), /* ពណ៌មាសភ្លឺជាងមុន */
-      0 0 30px rgba(230, 167, 42, 0.6), /* រីកធំជាងមុន */
-      2px 3px 5px rgba(0, 0, 0, 0.9);   /* រក្សាស្រមោលខ្មៅ */
+    text-shadow:
+      0 0 20px rgba(255, 215, 0, 0.9),
+      0 0 30px rgba(230, 167, 42, 0.6),
+      2px 3px 5px rgba(0, 0, 0, 0.9);
   }
   100% {
-    /* ត្រឡប់មកសភាពដើមវិញ */
-    text-shadow: 
+    text-shadow:
       0 0 10px rgba(230, 167, 42, 0.8),
       2px 3px 5px rgba(0, 0, 0, 0.9);
   }
 }
 
-/* ហៅ Animation មកប្រើជាមួយអក្សរ */
 .wedding-title-glow {
-  /* ឈ្មោះ animation | រយៈពេល | ល្បឿនលោត | ចំនួនដង (infinite = រហូត) */
   animation: undulatingGlow 3s ease-in-out infinite;
-  
-  /* ធានាថា AOS ដើរស្របគ្នា */
-  transition: text-shadow 0.5s ease; 
+  transition: text-shadow 0.5s ease;
 }
 
-/* បង្កើត Animation សម្រាប់ស្រមោលរលកៗចាំងពណ៌មាស */
 @keyframes goldGlowWave {
   0% {
-    text-shadow: 
+    text-shadow:
       0 0 8px rgba(230, 167, 42, 0.7),
       0 0 15px rgba(255, 215, 0, 0.5),
       2px 3px 5px rgba(0, 0, 0, 0.9);
   }
   50% {
-    text-shadow: 
+    text-shadow:
       0 0 18px rgba(255, 215, 0, 0.95),
       0 0 30px rgba(230, 167, 42, 0.8),
       2px 3px 5px rgba(0, 0, 0, 0.9);
   }
   100% {
-    text-shadow: 
+    text-shadow:
       0 0 8px rgba(230, 167, 42, 0.7),
       0 0 15px rgba(255, 215, 0, 0.5),
       2px 3px 5px rgba(0, 0, 0, 0.9);
   }
 }
 
-/* ភ្ជាប់ Animation ទៅកាន់ Class */
 .wedding-glow-text {
   animation: goldGlowWave 3s ease-in-out infinite;
 }
 
-@font-face {
-  font-family: 'AKbalthom Moul 1';
-  src: url('../fonts/akbalthom-moul.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
+/* QR Card Frame */
 .qr-card-frame {
   width: 100%;
   max-width: 290px;
